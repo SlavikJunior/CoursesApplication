@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_search_placeholder">Search courses…</string>
+    <string name="catalog_sort_by_date">По дате добавления ↕</string>
+    <string name="catalog_details_link">Подробнее →</string>
+    <string name="catalog_nav_home">Главная</string>
+    <string name="catalog_nav_favorites">Избранное</string>
+    <string name="catalog_nav_account">Аккаунт</string>
+    <string name="catalog_cd_filter">Фильтр</string>
+    <string name="catalog_cd_favorite">Избранное</string>
+    <string name="catalog_cd_rating">Рейтинг</string>
+    <string name="catalog_error_title">Не удалось загрузить курсы</string>
+</resources>
