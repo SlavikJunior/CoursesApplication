@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.github.slavikjunior.database.common.CoursesDatabase
-import com.github.slavikjunior.database.common.TypeConverter
 import com.github.slavikjunior.database.dao.FavoriteCourseDao
 import com.github.slavikjunior.di.ApplicationContext
 import com.github.slavikjunior.di.CoreDiComponent
@@ -14,7 +13,6 @@ import dagger.Component
 import dagger.Module
 import dagger.Provides
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.serialization.json.Json
 import javax.inject.Scope
 import kotlin.jvm.java
 
@@ -33,7 +31,6 @@ interface CoreDatabaseComponent {
     @Component.Builder
     interface Builder {
         fun coreDiComponent(coreDiComponent: CoreDiComponent): Builder
-        @BindsInstance fun json(json: Json): Builder
         @BindsInstance fun applicationContext(@ApplicationContext context: Context): Builder
         fun build(): CoreDatabaseComponent
     }
@@ -44,7 +41,6 @@ internal object CoreDatabaseModule {
 
     @[Provides CoreDatabaseScope]
     fun provideCoffeeShopDatabase(
-        typeConverter: TypeConverter,
         @DispatcherIO dispatcher: CoroutineDispatcher,
         @ApplicationContext context: Context
     ): CoursesDatabase = Room.databaseBuilder(
@@ -52,7 +48,6 @@ internal object CoreDatabaseModule {
         klass = CoursesDatabase::class.java,
         name = CoursesDatabase.COURSES_DATABASE_NAME
     )
-        .addTypeConverter(typeConverter)
         .setQueryCoroutineContext(dispatcher)
         .setJournalMode(journalMode = RoomDatabase.JournalMode.AUTOMATIC)
         .build()
