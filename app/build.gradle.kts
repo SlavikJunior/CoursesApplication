@@ -47,6 +47,7 @@ dependencies {
     implementation(project(path = ":feature:catalog:impl"))
 
     implementation(project(path = ":core:database"))
+    implementation(project(path = ":core:design-system"))
     implementation(project(path = ":core:di"))
     implementation(project(path = ":core:json"))
     implementation(project(path = ":core:navigation"))

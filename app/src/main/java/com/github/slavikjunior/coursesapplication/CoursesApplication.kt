@@ -28,7 +28,6 @@ class CoursesApplication : Application() {
     internal val coreDatabaseComponent: CoreDatabaseComponent by lazy {
         DaggerCoreDatabaseComponent.builder()
             .coreDiComponent(coreDiComponent)
-            .json(coreJsonComponent.json)
             .applicationContext(this)
             .build()
     }

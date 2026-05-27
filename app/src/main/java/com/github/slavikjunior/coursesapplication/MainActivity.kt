@@ -12,9 +12,13 @@ import androidx.navigation3.ui.NavDisplay
 import com.arttttt.nav3router.Nav3Host
 import com.arttttt.nav3router.Router
 import com.github.slavikjunior.auth.api.route.AuthRoute
-import com.github.slavikjunior.coursesapplication.ui.theme.CoursesApplicationTheme
+import com.github.slavikjunior.designsystem.CoursesApplicationTheme
+import com.github.slavikjunior.api.route.CatalogRoute
+import com.github.slavikjunior.api.route.FavoritesRoute
+import com.github.slavikjunior.impl.navigationentry.accountScreenEntry
 import com.github.slavikjunior.impl.navigationentry.authScreenEntry
 import com.github.slavikjunior.impl.navigationentry.catalogScreenEntry
+import com.github.slavikjunior.impl.navigationentry.favoritesScreenEntry
 import com.github.slavikjunior.navigation.Route
 import javax.inject.Inject
 
@@ -45,6 +49,11 @@ class MainActivity : ComponentActivity() {
                         entryProvider = entryProvider {
                             authScreenEntry(authViewModelFactory)
                             catalogScreenEntry(catalogViewModelFactory)
+                            favoritesScreenEntry(catalogViewModelFactory)
+                            accountScreenEntry(
+                                onNavigateToHome = { router.replaceCurrent(CatalogRoute) },
+                                onNavigateToFavorites = { router.replaceCurrent(FavoritesRoute) },
+                            )
                         }
                     )
                 }
