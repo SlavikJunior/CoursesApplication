@@ -9,5 +9,7 @@ interface CatalogRepository {
 
     fun loadCoursesFromServer(): Flow<Result<List<Course>>>
 
+    fun loadFavoriteCourses(): Flow<Result<List<Course>>>
+
     suspend fun toggleFavoriteCourse(courseID: ID): Result<Boolean>
 }
