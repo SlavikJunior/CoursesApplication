@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.arttttt.nav3router.Router
 import com.github.slavikjunior.api.domain.repository.CatalogRepository
 import com.github.slavikjunior.api.domain.usecase.LoadCoursesFromServerUseCase
+import com.github.slavikjunior.api.domain.usecase.LoadFavoritesUseCase
 import com.github.slavikjunior.api.domain.usecase.ToggleFavoriteCourseUseCase
 import com.github.slavikjunior.database.CoreDatabaseComponent
 import com.github.slavikjunior.di.MultiBindingFactory
@@ -12,7 +13,9 @@ import com.github.slavikjunior.di.ViewModelKey
 import com.github.slavikjunior.impl.catalogscreen.CatalogViewModel
 import com.github.slavikjunior.impl.data.repository.CatalogRepositoryImpl
 import com.github.slavikjunior.impl.data.service.CatalogService
+import com.github.slavikjunior.impl.favoritesscreen.FavoritesViewModel
 import com.github.slavikjunior.impl.usecase.LoadCoursesFromServerUseCaseImpl
+import com.github.slavikjunior.impl.usecase.LoadFavoritesUseCaseImpl
 import com.github.slavikjunior.impl.usecase.ToggleFavoriteCourseUseCaseImpl
 import com.github.slavikjunior.navigation.Route
 import dagger.Binds
@@ -63,6 +66,9 @@ internal interface FeatureCatalogBindingModule {
     fun bindLoadCoursesFromServerUseCaseToImpl(impl: LoadCoursesFromServerUseCaseImpl): LoadCoursesFromServerUseCase
 
     @Binds
+    fun bindLoadFavoritesUseCaseToImpl(impl: LoadFavoritesUseCaseImpl): LoadFavoritesUseCase
+
+    @Binds
     fun bindToggleFavoriteCourseUseCaseToImpl(impl: ToggleFavoriteCourseUseCaseImpl): ToggleFavoriteCourseUseCase
 
     @Binds
@@ -70,6 +76,9 @@ internal interface FeatureCatalogBindingModule {
 
     @[Binds IntoMap ViewModelKey(CatalogViewModel::class)]
     fun bindsCatalogViewModel(vm: CatalogViewModel): ViewModel
+
+    @[Binds IntoMap ViewModelKey(FavoritesViewModel::class)]
+    fun bindsFavoritesViewModel(vm: FavoritesViewModel): ViewModel
 
     @Binds
     fun bindCatalogViewModelFactory(f: MultiBindingFactory): ViewModelProvider.Factory

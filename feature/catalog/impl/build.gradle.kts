@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlinx.serialization)
     alias(libs.plugins.ksp)
 }
 
@@ -39,6 +40,8 @@ dependencies {
 
     implementation(project(path = ":feature:auth:api"))
     implementation(project(path = ":feature:catalog:api"))
+
+    implementation(libs.kotlinx.serialization.json)
 
     implementation(libs.dagger.core)
     ksp(libs.dagger.compiler)

@@ -8,4 +8,6 @@ interface CatalogUIStateEvent {
     data class SearchCourses(val query: String) : CatalogUIStateEvent
     data class ToggleFavoriteCourse(val courseID: ID) : CatalogUIStateEvent
     data object SortCourses : CatalogUIStateEvent
+    data object NavigateToFavorites : CatalogUIStateEvent
+    data object NavigateToAccount : CatalogUIStateEvent
 }

@@ -11,7 +11,9 @@ import com.github.slavikjunior.impl.data.mapper.toCourse
 import com.github.slavikjunior.impl.data.service.CatalogService
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlin.time.Clock
 import javax.inject.Inject
 
@@ -22,11 +24,28 @@ internal class CatalogRepositoryImpl
 ) : CatalogRepository {
 
     override fun loadCoursesFromServer(): Flow<Result<List<Course>>> {
-        return flow<Result<List<Course>>> {
-            val courses = catalogService.loadCourses().courses.map { it.toCourse() }
-            emit(Result.Success(courses))
+        return flow {
+            val dtoCourses = catalogService.loadCourses().courses
+            emitAll(
+                favoriteCourseDao.observeActiveFavoriteCourseIds()
+                    .map { favoriteIds ->
+                        val dbFavoriteIds = favoriteIds.toSet()
+                        Result.Success(dtoCourses.map { dto ->
+                            dto.toCourse().copy(hasLike = dto.id.toLong() in dbFavoriteIds)
+                        }) as Result<List<Course>>
+                    }
+            )
         }.catch { cause ->
             emit(cause.asErrorResult())
+        }
+    }
+
+    override fun loadFavoriteCourses(): Flow<Result<List<Course>>> {
+        return loadCoursesFromServer().map { result ->
+            when (result) {
+                is Result.Success -> Result.Success(result.data.filter { it.hasLike })
+                else -> result
+            }
         }
     }
 

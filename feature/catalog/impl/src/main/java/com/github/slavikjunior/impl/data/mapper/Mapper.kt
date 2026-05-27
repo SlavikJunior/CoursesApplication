@@ -9,7 +9,7 @@ internal fun CourseFromServer.toCourse(): Course =
         id = id.toString(),
         title = title,
         text = text,
-        price = Price(firstPart = price.substringBefore(" ").toInt(), secondPart = price.substringAfter(" ").toInt()),
+        price = Price(firstPart = price.replace(" ", "").toInt(), secondPart = 0),
         rate = rate.toFloat(),
         startDate = startDate,
         hasLike = hasLike,

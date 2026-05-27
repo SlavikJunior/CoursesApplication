@@ -10,4 +10,7 @@
     <string name="catalog_cd_favorite">Избранное</string>
     <string name="catalog_cd_rating">Рейтинг</string>
     <string name="catalog_error_title">Не удалось загрузить курсы</string>
+    <string name="favorites_empty_title">Нет избранных курсов</string>
+    <string name="favorites_empty_subtitle">Добавьте понравившиеся курсы,\nнажав на закладку</string>
+    <string name="account_stub_text">В разработке</string>
 </resources>
