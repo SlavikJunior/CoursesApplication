@@ -175,33 +175,23 @@ private fun AuthScreenContent(
 
         Text(
             text = buildAnnotatedString {
-                withStyle(SpanStyle(color = Color.White, fontWeight = FontWeight.Bold)) {
+                withStyle(SpanStyle(color = Color.White.copy(alpha = 0.38f), fontWeight = FontWeight.Bold)) {
                     append(noAccount)
                 }
-                withStyle(SpanStyle(color = CoursesColors.placeholder, fontWeight = FontWeight.Bold)) {
+                withStyle(SpanStyle(color = CoursesColors.placeholder.copy(alpha = 0.38f), fontWeight = FontWeight.Bold)) {
                     append(register)
                 }
             },
-            modifier = Modifier
-                .align(Alignment.CenterHorizontally)
-                .clickable(
-                    indication = null,
-                    interactionSource = remember { MutableInteractionSource() },
-                ) { onEvent(AuthUIStateEvent.RegisterClicked) },
+            modifier = Modifier.align(Alignment.CenterHorizontally),
         )
 
         Spacer(modifier = Modifier.height(CoursesDimens.spacing6))
 
         Text(
             text = stringResource(R.string.auth_text_forgot_password),
-            color = CoursesColors.placeholder,
+            color = CoursesColors.placeholder.copy(alpha = 0.38f),
             fontWeight = FontWeight.Bold,
-            modifier = Modifier
-                .align(Alignment.CenterHorizontally)
-                .clickable(
-                    indication = null,
-                    interactionSource = remember { MutableInteractionSource() },
-                ) { onEvent(AuthUIStateEvent.ForgotPasswordClicked) },
+            modifier = Modifier.align(Alignment.CenterHorizontally),
         )
 
         Spacer(modifier = Modifier.height(CoursesDimens.spacing24))
